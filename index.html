@@ -3,263 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pulso MEI — organização e gestão financeira para o microempreendedor individual.">
-  <title>Pulso MEI | Painel financeiro</title>
+  <meta name="description" content="Pulso MEI: organizacao e gestao financeira para o microempreendedor individual.">
+  <title>Pulso MEI | Painel</title>
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
-  <!-- CSS gerado pelo Tailwind CSS a partir de src/input.css -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-paper font-sans text-ink-900 antialiased">
 
-  <!-- Ícones (SVG inline, funcionam sem internet) -->
+  <!-- icones usados na pagina -->
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
     <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
     <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
-    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17M16 17H7V8"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
-    <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 9-9 9-9-9z"/><path d="m8 8 4 4 4-4M8 16l4-4 4 4"/></symbol>
   </svg>
 
-  <div class="flex min-h-screen">
-
-    <!-- ===== MENU LATERAL (desktop) ===== -->
-    <aside class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-ink-900/[0.07] bg-white px-4 py-6 lg:flex">
-      <a href="#" class="mb-10 flex items-center gap-2.5 px-2">
-        <img src="img/logo.svg" alt="" class="h-9 w-9">
+  <!-- topo -->
+  <header class="border-b border-ink-900/[0.08] bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="img/logo.svg" alt="" class="h-8 w-8">
         <span class="text-lg font-bold tracking-tight">Pulso <span class="text-royal-500">MEI</span></span>
       </a>
 
-      <nav class="flex flex-1 flex-col gap-1" aria-label="Menu principal">
-        <a href="#" class="nav-link nav-link-ativo" aria-current="page"><svg class="icone"><use href="#i-home"/></svg>Painel</a>
-        <a href="#" class="nav-link"><svg class="icone"><use href="#i-swap"/></svg>Lançamentos</a>
-        <a href="#" class="nav-link"><svg class="icone"><use href="#i-doc"/></svg>Notas fiscais</a>
-        <a href="#" class="nav-link"><svg class="icone"><use href="#i-receipt"/></svg>Impostos (DAS)</a>
-        <a href="#" class="nav-link"><svg class="icone"><use href="#i-chart"/></svg>Relatórios</a>
-        <a href="#" class="nav-link mt-auto"><svg class="icone"><use href="#i-gear"/></svg>Configurações</a>
+      <nav class="hidden items-center gap-2 md:flex" aria-label="Menu principal">
+        <a href="#" class="menu-link menu-ativo" aria-current="page">Painel</a>
+        <a href="#" class="menu-link">Lançamentos</a>
+        <a href="#" class="menu-link">Notas fiscais</a>
+        <a href="#" class="menu-link">DAS</a>
+        <a href="#" class="menu-link">Relatórios</a>
       </nav>
 
-      <div class="mt-6 rounded-lg border border-ink-900/[0.07] p-4">
-        <p class="text-xs text-ink-500">CNPJ</p>
-        <p class="text-sm font-medium tabular-nums">12.345.678/0001-90</p>
-        <p class="mt-2 text-xs text-ink-500">Ateliê Costura Fina</p>
+      <div class="flex items-center gap-3">
+        <button class="btn btn-preto hidden md:inline-flex"><svg class="h-4 w-4"><use href="#i-plus"/></svg>Lançar</button>
+        <div class="text-right leading-tight">
+          <p class="text-sm font-medium">Ateliê Costura Fina</p>
+          <p class="text-xs tabular-nums text-ink-500">CNPJ 12.345.678/0001-90</p>
+        </div>
       </div>
-    </aside>
-
-    <!-- ===== CONTEÚDO ===== -->
-    <div class="flex min-w-0 flex-1 flex-col pb-24 lg:pb-0">
-
-      <!-- Cabeçalho -->
-      <header class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-ink-900/[0.07] bg-paper/95 px-4 py-4 backdrop-blur sm:px-6 lg:px-10">
-        <div class="flex items-center gap-3">
-          <img src="img/logo.svg" alt="Pulso MEI" class="h-9 w-9 lg:hidden">
-          <div>
-            <p class="text-xs text-ink-500 sm:text-sm">Dezembro de 2026</p>
-            <h1 class="text-lg font-semibold tracking-tight sm:text-2xl">Visão geral</h1>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 sm:gap-3">
-          <button class="btn btn-secundario relative !p-2.5" aria-label="Notificações">
-            <svg class="icone"><use href="#i-bell"/></svg>
-            <span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-royal-500"></span>
-          </button>
-          <button class="btn btn-primario hidden sm:inline-flex"><svg class="h-4 w-4"><use href="#i-plus"/></svg>Novo lançamento</button>
-          <img src="img/avatar.svg" alt="Perfil" class="h-10 w-10 rounded-full">
-        </div>
-      </header>
-
-      <main class="flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
-
-        <!-- Linha 1: resumo -->
-        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Resumo do mês">
-          <article class="card !border-ink-900 !bg-ink-900 text-white sm:col-span-2">
-            <p class="card-title !text-ink-300">Saldo em conta</p>
-            <p class="valor mt-3 text-4xl !text-white sm:text-5xl">R$ 18.640,20</p>
-            <p class="mt-3 flex items-center gap-1 text-sm text-royal-300">
-              <svg class="h-4 w-4"><use href="#i-up"/></svg>+12,4% em relação a novembro
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2">
-              <button class="btn btn-primario">Receber via Pix</button>
-              <button class="btn btn-escuro">Emitir nota</button>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="flex items-center justify-between">
-              <p class="card-title">Faturamento</p>
-              <span class="icone-box bg-royal-50 text-royal-500"><svg class="h-4 w-4"><use href="#i-up"/></svg></span>
-            </div>
-            <p class="valor mt-3 text-2xl sm:text-3xl">R$ 7.420,00</p>
-            <p class="mt-1 text-sm text-ink-500">23 vendas · 9 notas emitidas</p>
-          </article>
-
-          <article class="card">
-            <div class="flex items-center justify-between">
-              <p class="card-title">Despesas</p>
-              <span class="icone-box bg-paper text-ink-700"><svg class="h-4 w-4"><use href="#i-down"/></svg></span>
-            </div>
-            <p class="valor mt-3 text-2xl sm:text-3xl">R$ 2.985,60</p>
-            <p class="mt-1 text-sm text-ink-500">Lucro do mês: <span class="font-semibold text-ink-900">R$ 4.434,40</span></p>
-          </article>
-        </section>
-
-        <!-- Linha 2: gráfico + limite MEI / DAS -->
-        <section class="grid grid-cols-1 gap-6 xl:grid-cols-3">
-          <article class="card xl:col-span-2">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 class="text-base font-semibold">Fluxo de caixa</h2>
-                <p class="text-sm text-ink-500">Entradas e saídas dos últimos 6 meses</p>
-              </div>
-              <div class="flex gap-4 text-xs font-medium text-ink-500">
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-royal-500"></span>Entradas</span>
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-ink-900"></span>Saídas</span>
-              </div>
-            </div>
-
-            <div class="relative mt-6" role="img" aria-label="Gráfico de barras: entradas e saídas de julho a dezembro de 2026. Dezembro teve R$ 7.420 de entradas e R$ 2.985 de saídas.">
-              <!-- linhas de referência -->
-              <div class="absolute inset-x-0 top-0 h-56">
-                <span class="grafico-guia top-0"></span>
-                <span class="grafico-guia top-1/4"></span>
-                <span class="grafico-guia top-1/2"></span>
-                <span class="grafico-guia top-3/4"></span>
-              </div>
-              <div class="relative grid grid-cols-6 gap-2 sm:gap-4">
-                <div class="grafico-coluna"><div class="grafico-par h-56"><span class="grafico-barra h-[58%] bg-royal-500"></span><span class="grafico-barra h-[34%] bg-ink-900"></span></div><span class="grafico-mes">Jul</span></div>
-                <div class="grafico-coluna"><div class="grafico-par h-56"><span class="grafico-barra h-[64%] bg-royal-500"></span><span class="grafico-barra h-[38%] bg-ink-900"></span></div><span class="grafico-mes">Ago</span></div>
-                <div class="grafico-coluna"><div class="grafico-par h-56"><span class="grafico-barra h-[52%] bg-royal-500"></span><span class="grafico-barra h-[41%] bg-ink-900"></span></div><span class="grafico-mes">Set</span></div>
-                <div class="grafico-coluna"><div class="grafico-par h-56"><span class="grafico-barra h-[71%] bg-royal-500"></span><span class="grafico-barra h-[36%] bg-ink-900"></span></div><span class="grafico-mes">Out</span></div>
-                <div class="grafico-coluna"><div class="grafico-par h-56"><span class="grafico-barra h-[78%] bg-royal-500"></span><span class="grafico-barra h-[40%] bg-ink-900"></span></div><span class="grafico-mes">Nov</span></div>
-                <div class="grafico-coluna"><div class="grafico-par h-56"><span class="grafico-barra h-[88%] bg-royal-500"></span><span class="grafico-barra h-[35%] bg-ink-900"></span></div><span class="grafico-mes font-semibold text-ink-900">Dez</span></div>
-              </div>
-            </div>
-          </article>
-
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-1">
-            <article class="card">
-              <p class="card-title">Limite anual MEI</p>
-              <p class="valor mt-3 text-2xl">R$ 68.350 <span class="text-sm font-normal text-ink-500">de R$ 81.000</span></p>
-              <div class="barra mt-4 !h-2"><span class="barra-fill w-[84%] bg-royal-500"></span></div>
-              <p class="mt-3 text-sm text-ink-500">84% utilizado · restam <span class="font-medium text-ink-900">R$ 12.650</span> até 31/12</p>
-            </article>
-
-            <article class="card">
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <p class="card-title">Próximo DAS</p>
-                  <p class="valor mt-3 text-2xl">R$ 76,60</p>
-                  <p class="mt-1 text-sm text-ink-500">Vence em 20/12 · faltam 11 dias</p>
-                </div>
-                <span class="icone-box bg-royal-50 text-royal-500"><svg class="icone"><use href="#i-calendar"/></svg></span>
-              </div>
-              <button class="btn btn-secundario mt-4 w-full">Gerar guia de pagamento</button>
-            </article>
-          </div>
-        </section>
-
-        <!-- Linha 3: lançamentos + categorias -->
-        <section class="grid grid-cols-1 gap-6 xl:grid-cols-3">
-          <article class="card xl:col-span-2">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold">Últimos lançamentos</h2>
-              <a href="#" class="text-sm font-medium text-royal-500 hover:text-royal-700">Ver extrato</a>
-            </div>
-
-            <div class="-mx-5 mt-4 overflow-x-auto sm:-mx-6">
-              <table class="tabela w-full min-w-[560px] text-left text-sm">
-                <thead>
-                  <tr>
-                    <th scope="col">Descrição</th>
-                    <th scope="col">Categoria</th>
-                    <th scope="col">Data</th>
-                    <th scope="col" class="text-right">Valor</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><div class="flex items-center gap-3"><span class="icone-box bg-royal-50 text-royal-500"><svg class="h-4 w-4"><use href="#i-pix"/></svg></span><span class="font-medium">Venda — Pix de cliente</span></div></td>
-                    <td><span class="tag bg-royal-50 text-royal-700">Venda</span></td>
-                    <td class="tabular-nums text-ink-500">09/12</td>
-                    <td class="valor text-right !text-royal-500">+ R$ 380,00</td>
-                  </tr>
-                  <tr>
-                    <td><div class="flex items-center gap-3"><span class="icone-box bg-royal-50 text-royal-500"><svg class="h-4 w-4"><use href="#i-doc"/></svg></span><span class="font-medium">Serviço — NF 0142</span></div></td>
-                    <td><span class="tag bg-royal-50 text-royal-700">Serviço</span></td>
-                    <td class="tabular-nums text-ink-500">08/12</td>
-                    <td class="valor text-right !text-royal-500">+ R$ 1.200,00</td>
-                  </tr>
-                  <tr>
-                    <td><div class="flex items-center gap-3"><span class="icone-box bg-paper text-ink-700"><svg class="h-4 w-4"><use href="#i-box"/></svg></span><span class="font-medium">Fornecedor — tecidos</span></div></td>
-                    <td><span class="tag bg-paper text-ink-700">Insumos</span></td>
-                    <td class="tabular-nums text-ink-500">07/12</td>
-                    <td class="valor text-right">− R$ 845,30</td>
-                  </tr>
-                  <tr>
-                    <td><div class="flex items-center gap-3"><span class="icone-box bg-paper text-ink-700"><svg class="h-4 w-4"><use href="#i-wifi"/></svg></span><span class="font-medium">Internet do ateliê</span></div></td>
-                    <td><span class="tag bg-paper text-ink-700">Operacional</span></td>
-                    <td class="tabular-nums text-ink-500">05/12</td>
-                    <td class="valor text-right">− R$ 119,90</td>
-                  </tr>
-                  <tr>
-                    <td><div class="flex items-center gap-3"><span class="icone-box bg-paper text-ink-700"><svg class="h-4 w-4"><use href="#i-receipt"/></svg></span><span class="font-medium">DAS MEI — novembro</span></div></td>
-                    <td><span class="tag bg-paper text-ink-700">Imposto</span></td>
-                    <td class="tabular-nums text-ink-500">02/12</td>
-                    <td class="valor text-right">− R$ 76,60</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <article class="card">
-            <h2 class="text-base font-semibold">Despesas por categoria</h2>
-            <p class="text-sm text-ink-500">Dezembro</p>
-            <ul class="mt-5 space-y-5">
-              <li>
-                <div class="mb-2 flex items-center justify-between text-sm"><span>Insumos</span><span class="valor">R$ 1.420 <span class="font-normal text-ink-500">48%</span></span></div>
-                <div class="barra"><span class="barra-fill w-[48%] bg-ink-900"></span></div>
-              </li>
-              <li>
-                <div class="mb-2 flex items-center justify-between text-sm"><span>Aluguel do espaço</span><span class="valor">R$ 900 <span class="font-normal text-ink-500">30%</span></span></div>
-                <div class="barra"><span class="barra-fill w-[30%] bg-ink-900"></span></div>
-              </li>
-              <li>
-                <div class="mb-2 flex items-center justify-between text-sm"><span>Operacional</span><span class="valor">R$ 412 <span class="font-normal text-ink-500">14%</span></span></div>
-                <div class="barra"><span class="barra-fill w-[14%] bg-ink-900"></span></div>
-              </li>
-              <li>
-                <div class="mb-2 flex items-center justify-between text-sm"><span>Marketing</span><span class="valor">R$ 177 <span class="font-normal text-ink-500">6%</span></span></div>
-                <div class="barra"><span class="barra-fill w-[6%] bg-ink-900"></span></div>
-              </li>
-              <li>
-                <div class="mb-2 flex items-center justify-between text-sm"><span>Impostos</span><span class="valor">R$ 77 <span class="font-normal text-ink-500">2%</span></span></div>
-                <div class="barra"><span class="barra-fill w-[2%] bg-ink-900"></span></div>
-              </li>
-            </ul>
-          </article>
-        </section>
-
-        <footer class="pt-2 text-center text-xs text-ink-500">© 2026 Pulso MEI · Projeto Fintech FIAP</footer>
-      </main>
     </div>
-  </div>
+  </header>
 
-  <!-- ===== MENU INFERIOR (mobile) ===== -->
-  <nav class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-ink-900/[0.07] bg-white px-2 pb-3 pt-2 lg:hidden" aria-label="Menu mobile">
-    <a href="#" class="nav-mobile !text-ink-900" aria-current="page"><svg class="icone"><use href="#i-home"/></svg>Painel</a>
-    <a href="#" class="nav-mobile"><svg class="icone"><use href="#i-swap"/></svg>Lançamentos</a>
-    <a href="#" class="nav-mobile"><span class="-mt-5 grid h-12 w-12 place-items-center rounded-full bg-royal-500 text-white"><svg class="icone"><use href="#i-plus"/></svg></span><span class="sr-only">Novo lançamento</span></a>
-    <a href="#" class="nav-mobile"><svg class="icone"><use href="#i-doc"/></svg>Notas</a>
-    <a href="#" class="nav-mobile"><svg class="icone"><use href="#i-receipt"/></svg>DAS</a>
+  <main class="mx-auto max-w-6xl space-y-6 px-4 pb-28 pt-8 sm:px-6 md:pb-12">
+
+    <!-- saldo e resumo em frase -->
+    <section class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="rotulo">Saldo em conta, hoje 9 de dezembro</p>
+        <p class="valor mt-1 text-5xl sm:text-6xl">R$ 18.642,17</p>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-700">
+          Nos últimos 30 dias entrou <strong class="whitespace-nowrap font-semibold text-royal-500">R$ 15.688,60</strong>
+          e saiu <strong class="whitespace-nowrap font-semibold text-ink-900">R$ 4.945,25</strong>.
+          Sobraram <strong class="whitespace-nowrap font-semibold text-ink-900">R$ 10.743,35</strong> para o negócio.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button class="btn btn-azul flex-1 md:flex-none">Receber Pix</button>
+        <button class="btn btn-borda flex-1 md:flex-none">Lançar despesa</button>
+      </div>
+    </section>
+
+    <!-- grafico pulso do caixa -->
+    <section class="bloco">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="titulo">Pulso do caixa</h2>
+          <p class="rotulo">Últimos 30 dias, dia a dia</p>
+        </div>
+        <div class="flex gap-4 text-xs text-ink-500">
+          <span class="flex items-center gap-1.5"><span class="h-2.5 w-1.5 rounded-sm bg-royal-500"></span>Entrou</span>
+          <span class="flex items-center gap-1.5"><span class="h-2.5 w-1.5 rounded-sm bg-ink-900"></span>Saiu</span>
+        </div>
+      </div>
+
+      <div class="mt-6" role="img" aria-label="Grafico diario dos ultimos 30 dias. Maior entrada em 07/12, R$ 1.948,70. Maior saida em 05/12, R$ 1.019,90.">
+        <div class="pulso">
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[28%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[16%]"></span></div><div class="dia-baixo"><span class="saida h-[6%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[45%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[68%]"></span></div><div class="dia-baixo"><span class="saida h-[21%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[14%]"></span></div><div class="dia-baixo"><span class="saida h-[2%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[37%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"><span class="saida h-[46%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[23%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[57%]"></span></div><div class="dia-baixo"><span class="saida h-[11%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[20%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[31%]"></span></div><div class="dia-baixo"><span class="saida h-[6%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[43%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[12%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[76%]"></span></div><div class="dia-baixo"><span class="saida h-[33%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[26%]"></span></div><div class="dia-baixo"><span class="saida h-[2%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[31%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"><span class="saida h-[2%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[61%]"></span></div><div class="dia-baixo"><span class="saida h-[11%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[23%]"></span></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[12%]"></span></div><div class="dia-baixo"><span class="saida h-[52%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"></div><div class="dia-baixo"></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[100%]"></span></div><div class="dia-baixo"><span class="saida h-[43%]"></span></div></div>
+          <div class="dia"><div class="dia-cima"><span class="entrada h-[62%]"></span></div><div class="dia-baixo"><span class="saida h-[16%]"></span></div></div>
+          <div class="dia dia-hoje"><div class="dia-cima"><span class="entrada h-[20%]"></span></div><div class="dia-baixo"></div></div>
+        </div>
+        <div class="mt-2 flex justify-between text-xs tabular-nums text-ink-500">
+          <span>10 nov</span><span class="pl-[8%]">25 nov</span><span class="font-semibold text-royal-500">hoje</span>
+        </div>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-3 divide-x divide-ink-900/[0.08] border-t border-ink-900/[0.08] pt-5">
+        <div class="pr-3"><dt class="rotulo">Entrou</dt><dd class="valor mt-1 text-lg sm:text-2xl">15.688,60</dd></div>
+        <div class="px-3 sm:px-6"><dt class="rotulo">Saiu</dt><dd class="valor mt-1 text-lg sm:text-2xl">4.945,25</dd></div>
+        <div class="pl-3 sm:pl-6"><dt class="rotulo">Sobrou</dt><dd class="valor mt-1 text-lg text-royal-500 sm:text-2xl">10.743,35</dd></div>
+      </dl>
+    </section>
+
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+      <!-- movimentacoes -->
+      <div class="bloco lg:col-span-2">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="titulo">Movimentações</h2>
+          <a href="#" class="text-sm font-medium text-royal-500 hover:text-royal-700">Ver extrato</a>
+        </div>
+
+        <h3 class="lista-dia">Hoje</h3>
+        <div class="mov">
+          <div><p class="text-sm font-medium">Pix de Marina Souza</p><p class="text-xs text-ink-500">Ajuste de vestido</p></div>
+          <p class="valor text-sm text-royal-500">+ 380,00</p>
+        </div>
+
+        <h3 class="lista-dia">Ontem</h3>
+        <div class="mov">
+          <div><p class="text-sm font-medium">Loja Bela Vista</p><p class="text-xs text-ink-500">Serviço, nota 0142</p></div>
+          <p class="valor text-sm text-royal-500">+ 1.200,00</p>
+        </div>
+        <div class="mov">
+          <div><p class="text-sm font-medium">Armarinho Central</p><p class="text-xs text-ink-500">Linhas e aviamentos</p></div>
+          <p class="valor text-sm">- 310,00</p>
+        </div>
+
+        <h3 class="lista-dia">Segunda, 7 dez</h3>
+        <div class="mov">
+          <div><p class="text-sm font-medium">Vendas da feira</p><p class="text-xs text-ink-500">Cartão, 14 vendas</p></div>
+          <p class="valor text-sm text-royal-500">+ 1.948,70</p>
+        </div>
+        <div class="mov">
+          <div><p class="text-sm font-medium">Tecelagem Rio</p><p class="text-xs text-ink-500">Tecidos</p></div>
+          <p class="valor text-sm">- 845,30</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 content-start gap-6 sm:grid-cols-2 lg:grid-cols-1">
+
+        <!-- tarefas do mes (checkbox nativo, sem javascript) -->
+        <div class="bloco">
+          <h2 class="titulo">Para fazer</h2>
+          <p class="rotulo mb-2">Obrigações de dezembro</p>
+          <label class="tarefa"><input class="peer" type="checkbox"><span>Pagar o DAS de novembro, <strong class="font-semibold">R$ 76,60</strong> até 20/12</span></label>
+          <label class="tarefa"><input class="peer" type="checkbox"><span>Emitir nota do Pix da Marina</span></label>
+          <label class="tarefa"><input class="peer" type="checkbox" checked><span>Conferir extrato da semana</span></label>
+          <label class="tarefa"><input class="peer" type="checkbox"><span>Guardar recibo da Tecelagem Rio</span></label>
+        </div>
+
+        <!-- limite anual -->
+        <div class="bloco">
+          <h2 class="titulo">Limite do MEI em 2026</h2>
+          <p class="valor mt-3 text-2xl">R$ 68.351,40</p>
+          <p class="rotulo">faturados de R$ 81.000,00</p>
+          <div class="mt-4 h-2 overflow-hidden rounded-full bg-paper"><span class="block h-full w-[84%] rounded-full bg-royal-500"></span></div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-700">Dá para faturar mais <strong class="font-semibold">R$ 12.648,60</strong> até 31/12 sem sair do MEI.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- menu do celular -->
+  <nav class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-ink-900/[0.08] bg-white px-2 pb-3 pt-2 md:hidden" aria-label="Menu">
+    <a href="#" class="menu-mobile !text-royal-500" aria-current="page"><svg class="h-5 w-5"><use href="#i-home"/></svg>Painel</a>
+    <a href="#" class="menu-mobile"><svg class="h-5 w-5"><use href="#i-swap"/></svg>Lançamentos</a>
+    <a href="#" class="menu-mobile"><svg class="h-5 w-5"><use href="#i-doc"/></svg>Notas</a>
+    <a href="#" class="menu-mobile"><svg class="h-5 w-5"><use href="#i-receipt"/></svg>DAS</a>
   </nav>
 
 </body>
